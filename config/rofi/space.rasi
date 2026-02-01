@@ -1,0 +1,76 @@
+* {
+    bg:            #0b0f1aaa;
+    bg-alt:        #11162a;
+    fg:            #d7dcec;
+    accent:        #7aa2f777;
+    muted:         #5c6370;
+
+    background-color: transparent;
+    text-color: @fg;
+    border-color: @accent;
+}
+
+prompt { enabled: false; }
+
+mode-switcher { enabled: false; }
+
+configuration {
+    show-icons: true;
+    icon-theme: "Papirus";   /* or Adwaita, Tela, etc */
+}
+configuration {
+  show-icons: true;
+  icon-theme: "Papirus";
+}
+
+window {
+    location: center;
+    anchor: center;
+
+    width: 420;
+    height: 420;
+    padding: 0;
+
+    background-color: @bg;
+    border: 2;
+    border-color: @accent;
+    border-radius: 0;   /* sharp edges */
+}
+
+mainbox {
+    padding: 16;
+    spacing: 10;
+}
+
+inputbar {
+    children: [ entry ];
+}
+
+entry {
+    padding: 14;
+    background-color: @bg-alt;
+    border-radius: 0;
+    placeholder: "Search the void…";
+    placeholder-color: @muted;
+}
+
+listview {
+    expand: true;
+    spacing: 10;
+    padding: 0;
+}
+
+element {
+    padding: 14;
+    border-radius: 0;
+}
+
+element selected.normal {
+    background-color: @bg-alt;
+    text-color: @accent;
+}
+
+element-icon {
+    size: 24;
+    margin: 0 12 0 0;
+}

@@ -1,0 +1,113 @@
+/* =========================
+   Global typography
+   ========================= */
+* {
+  font-family: "Iosevka Mono", monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0b2f77;
+}
+
+/* =========================
+   Floating bar container
+   ========================= */
+window#waybar {
+  background: rgba(255, 255, 255, 0.0);
+  border: 2px solid rgba(0, 70, 255, 0.0);
+  padding: 2px;
+}
+
+/* =========================
+   Base tile style (modules)
+   ========================= */
+#clock,
+#network,
+#battery,
+#tray,
+#custom-volume,
+#custom-brightness_strip {
+  background: rgba(245, 245, 245, 0.95);
+  border: 2px solid rgba(0, 70, 255, 0.22);
+  color: #0b2f77;
+  padding: 6px 10px;
+  margin: 4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.10);
+}
+
+/* =========================
+   Icon-heavy modules
+   (JetBrains Nerd Propo FIRST)
+   ========================= */
+#network,
+#battery,
+#tray,
+#custom-volume,
+#custom-brightness_strip {
+  font-family: "JetBrainsMono Nerd Font Propo", "Iosevka Mono", monospace;
+}
+
+/* Clock stays pure text */
+#clock {
+  font-family: "Iosevka Mono", monospace;
+}
+
+/* Panels (volume + brightness) */
+#custom-volume,
+#custom-brightness_strip {
+  background: rgba(240, 246, 255, 0.95);
+}
+
+/* =========================
+   Workspaces
+   Each workspace = sharp tile box
+   ========================= */
+
+/* container has NO tile styling */
+#workspaces {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* each workspace button is a tile */
+#workspaces button {
+  all: unset;
+
+  font-family: "JetBrainsMono Nerd Font Propo", "Iosevka Mono", monospace;
+  font-size: 16px;
+  font-weight: 700;
+
+  background: rgba(245, 245, 245, 0.95);
+  border: 1px solid rgba(245, 245, 245, 0.95);
+  color: #0b2f77;
+
+  padding: 6px 10px;
+  margin: 4px;
+
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.10);
+
+  border-radius: 0; /* sharp edges */
+}
+
+/* active workspace */
+#workspaces button.active,
+#workspaces button.active * {
+  background: #0b2f77;
+  color: rgba(240, 246, 255, 0.95);
+}
+
+
+/* =========================
+   Tight grouping (no double gaps)
+   ========================= */
+.modules-left > widget,
+.modules-center > widget,
+.modules-right > widget {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}

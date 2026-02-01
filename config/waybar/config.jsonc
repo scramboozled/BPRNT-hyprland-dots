@@ -1,0 +1,82 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 40,
+
+  "margin-top": 10,
+  "margin-left": 10,
+  "margin-right": 10,
+
+  "spacing": 6,
+  "font": "JetBrainsMono Nerd Font Mono 14",
+
+  "modules-left": ["clock"],
+  "modules-center": ["hyprland/workspaces"],
+  "modules-right": ["battery","network","custom/volume","custom/brightness_strip"],
+
+
+  "network": {
+    "format-wifi": "[ 󰖩 ]",
+    "format-ethernet": "[ 󰖩 ]",
+    "format-disconnected": "[ 󰖪 ]"
+  },
+  "tray": {
+    "icon-size": 18,
+    "spacing": 8
+  },
+  "hyprland/workspaces": {
+  "disable-scroll": true,
+  "all-outputs": true,
+  "active-only": false,
+   "persistent-workspaces": {
+    "*": [1, 2, 3, 4, 5]
+   },
+  "format": "{icon}",
+  "format-icons": {
+    "1": "✦",
+    "2": "✦",
+    "3": "✦",
+    "4": "✦",
+    "5": "✦",
+    "6": "✦"
+    }
+  }
+  ,
+  "clock": {
+    "format": "{:%I:%M%p | %Y-%m-%d}",
+    "tooltip": false
+  }
+  ,
+  "battery": {
+    "states": { "warning": 25, "critical": 12 },
+    "format": "[ {icon} ]",
+    "format-charging": "󰂄",
+    "format-icons": ["󰂎","󰁻","󰁾","󰂀","󰂂","󰁹"]
+  },
+
+  // Speaker (PipeWire via WirePlumber wpctl)
+  // Scroll changes volume (capped to 100%), click toggles mute
+ "custom/volume": {
+  "exec": "sh -lc 'line=$(wpctl get-volume @DEFAULT_SINK@ 2>/dev/null); vol=$(printf \"%s\" \"$line\" | sed -n \"s/.*Volume:[[:space:]]*\\([0-9.]*\\).*/\\1/p\"); [ -z \"$vol\" ] && vol=0; printf \"%s\" \"$line\" | grep -qi MUTED && muted=yes || muted=no; pct=$(awk \"BEGIN{printf \\\"%d\\\", ($vol*100)+0.5}\"); [ \"$pct\" -gt 100 ] && pct=100; blocks=10; full=$(( pct * blocks / 100 )); rem=$(( pct * blocks % 100 )); bar=\"\"; i=1; while [ $i -le $blocks ]; do if [ $i -le $full ]; then bar=\"${bar}█\"; elif [ $i -eq $((full+1)) ] && [ $rem -ge 50 ]; then bar=\"${bar}▓\"; else bar=\"${bar}░\"; fi; i=$((i+1)); done; [ \"$muted\" = yes ] && icon=\"󰝟\" || icon=\"󰕾\"; printf \"%s [%s]\" \"$icon\" \"$bar\"'",
+  "interval": 1,
+  "exec-on-event": true,
+  "format": "{}",
+  "tooltip": false,
+  "on-click": "wpctl set-mute @DEFAULT_SINK@ toggle",
+  "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_SINK@ 5%+",
+  "on-scroll-down": "wpctl set-volume -l 1.0 @DEFAULT_SINK@ 5%-"
+}
+
+,
+
+  // Brightness pixel bar (█▓░) + fixed width percent (%3d) so it never expands at 100
+  "custom/brightness_strip": {
+  "exec": "sh -lc 'cur=$(brightnessctl -m 2>/dev/null | cut -d, -f4 | tr -d \"%\" || echo 0); blocks=10; full=$(( cur * blocks / 100 )); rem=$(( cur * blocks % 100 )); bar=\"\"; i=1; while [ $i -le $blocks ]; do if [ $i -le $full ]; then bar=\"${bar}█\"; elif [ $i -eq $((full+1)) ] && [ $rem -ge 50 ]; then bar=\"${bar}▓\"; else bar=\"${bar}░\"; fi; i=$((i+1)); done; printf \" [%s]\" \"$bar\" '",
+  "interval": 1,
+  "format": "{}",
+  "tooltip": false,
+  "on-scroll-up": "brightnessctl set +5%",
+  "on-scroll-down": "brightnessctl set 5%-"
+}
+
+}
