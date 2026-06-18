@@ -1,0 +1,12 @@
+
+@theme "/usr/share/rofi/themes/gruvbox-dark.rasi"
+
+configuration {
+    drun-display-format: "  {icon}  {name}";
+    font: "JetBrainsMono Nerd Font Medium 15";
+    show-icons: true; 
+    icon-size: 15px;
+    icon-theme: "papirus";
+}
+
+

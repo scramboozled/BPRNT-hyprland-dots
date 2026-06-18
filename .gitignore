@@ -1,0 +1,35 @@
+# VS Code workspace junk
+.config/Code/
+.config/BraveSoftware/
+
+# App-generated state (not part of rice)
+.config/unity3d/
+.config/aseprite/
+.config/pulse/
+.config/spotify/
+.config/dconf/
+.config/glib-2.0/
+.config/go/
+.config/htop/
+.config/kde.org/
+.config/nautilus/
+.config/session/
+.config/systemd/
+.config/wal/
+.config/yay/
+.config/baloofileinformationrc
+.config/dolphinrc
+.config/kwalletrc
+.config/pavucontrol.ini
+.config/user-dirs.dirs
+.config/user-dirs.locale
+
+# Oh-my-zsh (cloned fresh by deploy.sh)
+.oh-my-zsh/
+
+# Deploy log
+deploy.log
+
+# OS junk
+.DS_Store
+Thumbs.db
